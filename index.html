@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Premix Output Calculator | Fortify Health</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <img src="logo.png" alt="Fortify Health Logo" class="header-logo">
+  </header>
+
+  <div class="hero-banner">
+    <div class="hero-text">
+      <span class="hero-tag">Wheat Flour Fortification</span>
+      <h1 class="hero-title">Premix Output Calculator</h1>
+      <p class="hero-sub">Quickly determine premix dosing, output rate, and hopper refill intervals for your fortification line.</p>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <div class="card">
+      <div class="card-section-label">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg>
+        Line Parameters
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="atta">Atta Flow Rate</label>
+          <div class="input-wrap">
+            <input type="number" id="atta" placeholder="e.g. 1000" min="0">
+            <span class="unit">kg/hr</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ratio">Premix : Dilutor Ratio</label>
+          <div class="input-wrap">
+            <input type="text" id="ratio" placeholder="e.g. 1:4">
+            <span class="unit">ratio</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="standard">Standard Premix Addition</label>
+          <div class="input-wrap">
+            <input type="number" id="standard" placeholder="e.g. 300" min="0">
+            <span class="unit">g/MT</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="hopper">Hopper Capacity</label>
+          <div class="input-wrap">
+            <input type="number" id="hopper" placeholder="e.g. 25" min="0">
+            <span class="unit">kg</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="calc-btn" onclick="calculate()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 10h8M8 14h4"/><circle cx="16" cy="14" r="2"/></svg>
+        Calculate
+      </button>
+    </div>
+
+    <div class="results-grid" id="resultsSection">
+      <div class="result-card">
+        <div class="result-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v6M12 22v-6M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M2 12h6M22 12h-6M4.93 19.07l4.24-4.24M14.83 9.17l4.24-4.24"/></svg>
+        </div>
+        <div class="result-label">Premix Output</div>
+        <div class="result-value"><span id="output">—</span></div>
+        <div class="result-unit">g / min</div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </div>
+        <div class="result-label">Premix Required</div>
+        <div class="result-value"><span id="required">—</span></div>
+        <div class="result-unit">kg / hr</div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="result-label">Hopper Emptying Time</div>
+        <div class="result-value time-value"><span id="time">—</span></div>
+        <div class="result-unit">at current rate</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="site-footer">
+    <p>Fortify Health &copy; <span id="yr"></span> &mdash; Wheat Flour Fortification Tools</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+</body>
+</html>
